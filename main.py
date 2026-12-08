@@ -31,9 +31,14 @@ def main() -> int:
         return 1
     if "\n" in ENTRY or "\r" in ENTRY:
         return 1
+    if ENTRY.count(".") != 2:
+        return 1
+    if ENTRY != ENTRY.strip():
+        return 1
     ENTRY.encode("utf-8")
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as handle:
         handle.write(ENTRY)
     return 0
 
